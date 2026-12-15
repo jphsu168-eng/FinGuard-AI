@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Cross-center coordination · December 15, 2026
+
+Recorded the three specialist roles, [shared work queue](TASK_BOARD.md), [six reproduced findings](KNOWN_ISSUES.md), review dependencies and proposed V1.0.1 acceptance criteria. This is documentation only. No defects are marked fixed. The separate KYC follow-up PR remains outside the released baseline.
+
 ### Program governance · December 15, 2026
 
 Added the [charter](PROJECT_CHARTER.md), [project status](PROJECT_STATUS.md), [contribution process](CONTRIBUTING.md) and [decision log](DECISIONS.md). Expanded the existing [roadmap](docs/ROADMAP.md) with prioritized acceptance criteria and a proposed ownership calculation example. The application, model, data and deployment are unchanged.

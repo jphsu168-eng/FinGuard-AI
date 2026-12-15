@@ -25,3 +25,13 @@ Keep each detector visible and retain the current thresholds for reproduction. B
 **Proposed for V1.1 · December 15, 2026.** An attractive graph can conceal double counting or uncertain matches. Start with a source-linked path table and independently checked percentages. Only after the path representation is stable should a visual graph reuse it. Defer a separate graph service unless a reproducible case demonstrates a need that the local design cannot meet.
 
 The proposed work affects data ingestion, reports, existing journals and the UI. Preserve direct-only cases and test migration, ambiguous identities and cycles. If the contract cannot preserve prior evidence, keep the existing version available and return the design for review.
+
+## D-06 · Central coordination with three specialist centers
+
+**Owner direction · December 15, 2026.** Program Control coordinates Issues and Industry Research, Functional Optimization and UI/UX. Each center can develop, fix and propose changes on its own branch. Program Control checks the shared contracts and release evidence. The owner retains authority over core policy changes, main merges and formal releases. Shared records are the [board](TASK_BOARD.md) and [issue register](KNOWN_ISSUES.md). No separate development repository or fourth specialist center is required.
+
+## D-07 · Stabilize review integrity before feature expansion
+
+**Program recommendation · December 15, 2026.** All six checks in the [issue register](KNOWN_ISSUES.md) reproduced on the V1.0 baseline. Existing automated suites passing did not establish correct behavior under these conditions. Recommend a V1.0.1 patch with an explicit negative test and a valid control for every finding. Do not silently declare a fix or use a higher model score as a substitute for trustworthy evidence.
+
+The [KYC extension](https://github.com/jphsu168-eng/FinGuard-AI/pull/2) addresses another problem. Keep it independently reviewable, avoid a duplicate queue and test its command registration alongside the patch. This preserves a small rollback boundary. Reconsider the sequence only if new evidence changes severity or dependencies. Neither a merge nor a release has been approved here.

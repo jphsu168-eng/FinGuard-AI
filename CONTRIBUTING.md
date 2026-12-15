@@ -22,14 +22,19 @@ Severity depends on actual impact. A visual defect that prevents reviewing sourc
 
 ## Coordination boundaries
 
-| Work area | Lead responsibility | Coordination required |
+| Responsibility | Primary scope | Cross-center check |
 |---|---|---|
-| Program Control | Charter, roadmap, prioritization, technical debt, decision record and release recommendations | Refer scope changes and merge or publication decisions to the owner. |
-| Functional Optimization | Business rules, data reconciliation, ownership logic and case workflow | Document the report and data contract before changing fields consumed by the UI. |
-| UI/UX | Navigation, accessibility, evidence presentation and interaction tests | Use approved fields and labels. Never recalculate a risk score independently in the view. |
-| Model and control review | Detection logic, evaluation separation, evidence integrity and human gates | Identify a qualified reviewer for the specific change. Record when no independent reviewer is available. |
+| Program Control | The ten management documents, task allocation, architecture decisions, IP, cost, integration, quality acceptance and release or rollback planning | Confirm the owner decision before changing core policy, merging main or publishing. Preserve the prior reviewed revision. |
+| Issues and Industry Research | Defect isolation and fixes, security review, tests, independent model validation, public research and competitive analysis | Attach a synthetic reproduction or dated sources, limitations and expected behavior. For a self-authored fix, identify a separate reviewer or disclose that independent review remains pending. |
+| Functional Optimization | Models, databases, workflow logic, schemas and technical architecture | Propose contracts and migration tests before downstream work. Route major architecture decisions through Program Control. |
+| UI/UX | Frontend behavior, accessibility, visualization and original visual design | Render the verified contract. Report data conflicts upstream and avoid independent recalculation of decisions. |
 
-These are responsibility boundaries. They do not establish staffing or prove that anyone has accepted an assignment. Share decisions in repository records. A reviewer should be able to reconstruct the change without access to another chat.
+### Shared work protocol
+
+1. Check the [task board](TASK_BOARD.md) and [known issues](KNOWN_ISSUES.md). In the relevant PR or Issue, state the task ID, center, base SHA, files and test plan. Use one editor for a shared function. Keep a fix and an unrelated enhancement in separate PRs.
+2. For a conflict, stop overlapping edits, preserve both branches and compare the contract, assumptions and change order. Program Control records a recommendation and a joint test. No automatic merge is allowed.
+3. Centers may update their PR evidence independently. Program Control reconciles the board, status, release notes and known issue state from actual GitHub evidence. Do not assume another chat received instructions. A proposed assignment is not an acknowledgment.
+4. Before release, check the exact candidate SHA, all affected regressions, compatibility, unresolved risks, [license](LICENSE), data provenance, additional cost and rollback evidence. Link the owner's authorization for the specific action. For a site change, follow the [deployment guide](docs/DEPLOYMENT.md), verify the live URL and retain the previous verified tree. Apply any authorized rollback as an additive change and record the outcome.
 
 ## Validate the change
 

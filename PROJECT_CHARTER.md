@@ -40,3 +40,15 @@ The [official repository](https://github.com/jphsu168-eng/FinGuard-AI) is the sh
 ## Academic and professional value
 
 A strong demonstration for the Boston University Enterprise AI application follows one case from conflicting data to a reviewable decision. Show the source records, an independently checked calculation, a detector failure and the review boundary. Distinguish the owner's design and verified hands-on contributions from generated code. The [curriculum map](docs/CURRICULUM_ALIGNMENT.md) and [contribution log](docs/CONTRIBUTION_LOG.md) constrain what the portfolio can claim. No endorsement, admission outcome, bank deployment or financial benefit is implied.
+
+## Program Control and the three specialist centers
+
+Program Control owns strategy, prioritization, architectural decisions, conflict resolution, final quality assessment, version planning, deployment and rollback coordination. It protects intellectual property, reviews portfolio claims against verifiable contributions and tracks incremental operating costs. The owner retains authority over core governance changes, main merges and formal releases.
+
+| Center | Accountable output | Handoff |
+|---|---|---|
+| Issues and Industry Research | Reproducible defects, security and regression checks, model validation, public industry evidence and competitor analysis | Send a finding with impact, source or fixture, uncertainty and a measurable improvement. Separate documented practices from product recommendations. |
+| Functional Optimization | KYC and AML workflows, model development, data contracts, storage and technical implementation | Supply a versioned contract, migration and recovery plan, tests and measured changes. |
+| UI/UX | Brand, interaction design, accessibility and evidence visualization | Demonstrate task completion, error states and agreement with the verified business data. |
+
+The [task board](TASK_BOARD.md) routes work. The [finding register](KNOWN_ISSUES.md) preserves the original issue ID and evidence. Cross-center approvals must be traceable to GitHub. The presence of a proposed lead does not prove a handoff.
