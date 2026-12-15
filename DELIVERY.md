@@ -16,7 +16,7 @@ The functional path from an existing monitoring alert to a persisted reviewer di
 ## Delivered files
 
 - **run.py, pyproject.toml, src/finguard/** contain the Python entry point, project configuration, data integration, detector, investigation, audit, console and offline interface modules.
-- **runs/demo/** contains the standalone workbench, bank.sqlite, five input feeds, labels, model artifact and full evaluation manifest. The generated run is included in the distribution and ignored by Git.
+- **runs/demo/** contains the standalone workbench, bank.sqlite, five input feeds, labels, model artifact and full evaluation manifest. The original offline archive includes the generated run. A source checkout recreates it with python3 run.py build runs/demo. Generated runs are ignored by Git.
 - **tests/** contains Python and JavaScript checks. **scripts/** contains reproducible error analysis and Python line measurement.
 - **research/** contains the test predictions and experimental case study. **docs/** contains architecture, data and model cards, controls, learning assignments, contributions and curriculum alignment.
 

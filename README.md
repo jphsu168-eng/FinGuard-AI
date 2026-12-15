@@ -1,68 +1,111 @@
 # FinGuard AI
 
-**Evidence-grounded banking investigations | V1.0 research prototype**
+**Banking KYC and AML investigations · V1.0 · Independent research prototype**
 
-A reviewer starting with a payment alert needs to reconstruct what a customer declared, what the account actually did and which records support the discrepancy. FinGuard connects five synthetic banking feeds, produces traceable findings and leaves disposition to a human reviewer.
+A bank investigator sees an alert for a freight company. The company declared monthly outflows of **$144,633**, yet eight April payments total **$1,016,659.83**. Which records explain the difference, how unusual is the activity, and what still needs a human decision?
 
-The research question is whether combining fragmented KYC and payment evidence with anomaly detection can improve investigation efficiency, accuracy and accountability. This release measures detection on synthetic customers. Human effort and decision quality remain unmeasured.
+FinGuard AI brings the customer file, KYC declaration, account, direct ownership and payment records into one investigation. Each finding points to the records used to produce it. An investigator can review the calculations, challenge the assessment and record a reasoned disposition. All cases are fictional.
 
-## Try the included snapshot
+[Run the workbench](#run-the-workbench) · [Study the experiment](research/EXPERIMENT_REPORT.md) · [Inspect the model](docs/MODEL_CARD.md) · [Review the controls](docs/SECURITY.md) · [Deployment guide](docs/DEPLOYMENT.md)
 
-1. Extract the entire archive. Open **runs/demo/FinGuard-AI.html** in a modern desktop browser. No server, network, package installation or API key is needed. Browser previews that disable JavaScript, Web Crypto or file storage may block review. The console below is an independent option.
-2. Search for **ALT-00398**. Select Blue Bend Logistics 1 LLC. Compare expected monthly outflows with April. Select the April bar to see eight payments. Select a transaction ID to inspect its amount and source digest.
-3. Check the KYC record, direct owners and individual findings in **Evidence**. Inspect the **Report** draft and export text or JSON. This version uses deterministic English templates and a trained anomaly detector. It has no LLM or regulatory corpus.
-4. Choose **Review case**. Only the simulated Compliance Reviewer can record a decision. Use a fictional alias, explain the rationale and explicitly confirm evidence review. Request evidence leaves the review open. Acceptance, rejection, correction and escalation lock the assessment. These are simulated review actions with no external effect.
-5. Inspect **Audit** and export the journal. Local browser storage can be cleared or isolated by file path. Preserve the journal before moving the file. The UI and SQLite are separate snapshots. To archive browser decisions, import the journal into its original run with the command below. Changes made in SQLite do not synchronize back into the HTML. Use one review channel per case.
-6. Inspect **Models** for independent test results. The workbench displays development alerts only.
+## Research question
 
-## Reproduce locally
+Can banks reduce repetitive evidence gathering while preserving the accuracy, traceability and accountability of financial crime investigations?
 
-Run from this directory with CPython 3.9+ and SQLite support. No pip installation is needed. Use a fresh output folder each time. The included snapshot was generated with the defaults, 1,000 customers and seed 73.
+V1.0 tests how three detection methods affect review volume and missed scenarios. It also implements a complete path from an existing alert to a recorded reviewer decision. Measuring analyst time, decision quality and real-world outcomes requires a separate human study.
+
+## Run the workbench
+
+Use Python 3.9 or later with SQLite support. The application uses the standard library and requires no package installation, API key, hosted database or paid subscription. Use a new output folder for each run.
 
 ```sh
-python3 run.py build runs/new --customers 1000 --seed 73
-python3 run.py queue runs/new
-python3 run.py show runs/new ALT-00398
-python3 run.py review runs/new ALT-00398 --role "Compliance Reviewer"
-python3 run.py show runs/new ALT-00398
+git clone https://github.com/jphsu168-eng/FinGuard-AI.git
+cd FinGuard-AI
+python3 run.py build runs/demo --customers 1000 --seed 73
 ```
 
-The review command displays original evidence and waits for a human response. Use only fictional identifiers. To archive an exported HTML journal, substitute its actual path and use the folder that generated that HTML.
+Open **runs/demo/FinGuard-AI.html** in a modern desktop browser. The command generates the data, trains the model and creates the interactive file locally. Generated runs are excluded from Git.
+
+| Explore the sample | What to verify |
+|---|---|
+| Search for **ALT-00398** | Blue Bend Logistics 1 LLC is a fictional freight forwarder. Its customer risk tier and alert priority serve different purposes. |
+| Select the April bar | Inspect the eight underlying payments and compare their sum with the KYC expectation. |
+| Open **Evidence** | Follow direct ownership records, calculations and the model sensitivity explanation to their source IDs. |
+| Open **Report** | Read the limitations and export the text or structured JSON draft. |
+| Choose **Review case** | Switch to the simulated Compliance Reviewer. Use a fictional alias and record a rationale. A request for evidence keeps the review open. Other dispositions lock it. |
+| Open **Audit** | Verify the draft digest and review history. Export the journal if you need a durable copy. |
+
+**Static demonstration.** The [deployment branch](https://github.com/jphsu168-eng/FinGuard-AI/tree/gh-pages) packages eight synthetic cases for GitHub Pages. It uses a fixed alias and tab-scoped review events. [Deployment and verification](docs/DEPLOYMENT.md) are separate from running the full local application. No live service is assumed.
+
+### Console review
+
+If browser storage is unavailable, the terminal supports the same decision gate.
 
 ```sh
-python3 run.py import-review runs/demo /path/to/INV-00398-journal.json
+python3 run.py queue runs/demo
+python3 run.py show runs/demo ALT-00398
+python3 run.py review runs/demo ALT-00398 --role "Compliance Reviewer"
 python3 run.py show runs/demo ALT-00398
 ```
 
-## Verify
+Use one review channel per case. Offline HTML stores reviews in the browser. The console writes to SQLite. To archive a browser review, use the matching original run and replace the example path below. The HTML does not automatically read back SQLite changes.
+
+```sh
+python3 run.py import-review runs/demo /path/to/INV-00398-journal.json
+```
+
+## What the experiment found
+
+The seeded run generated **1,000 customers**, **9,714 outgoing payments** and **1,432 direct ownership records**. It produced 167 development alerts. Training, validation and testing used separate groups of 600, 200 and 200 customers. The held-out group included 27 synthetic positive scenarios.
+
+| Method | Alerts | True positives | False positives | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Volume rule | 29 | 17 | 12 | 58.6% | 63.0% | 0.607 |
+| Statistical deviation | 34 | 15 | 19 | 44.1% | 55.6% | 0.492 |
+| Isolation Forest | 47 | 20 | 27 | 42.6% | 74.1% | 0.541 |
+| Any detector fires | 60 | 21 | 39 | 35.0% | 77.8% | 0.483 |
+
+The forest caught three more scenarios than the volume rule and added 15 false alarms. With capacity for only 20 reviews, the combined ranking surfaced 15 positives, compared with 14 for the volume ranking. A single synthetic sample provides limited evidence for choosing a policy. Anomaly scores do not measure the probability of wrongdoing.
+
+[Experimental design and error analysis](research/EXPERIMENT_REPORT.md) · [Held-out results](research/test_predictions.csv) · [Data provenance and limitations](docs/DATA_CARD.md)
+
+## How the system works
+
+| Component | Responsibility |
+|---|---|
+| [Data integration](src/finguard/data.py) | Generate five feeds, validate keys, reconcile ownership and organize evidence in SQLite. |
+| [Detection](src/finguard/aml.py) | Compute five behavioral features, fit 100 isolation trees and select a threshold using validation data. |
+| [Investigation](src/finguard/investigation.py) | Derive traceable findings, preserve contradictions and regenerate the draft from source records for comparison. |
+| [Workbench](src/finguard/ui) | Explore transactions and model results, inspect evidence and export reports. |
+| [Review controls](src/finguard/audit.py) | Verify reviewer authority in the simulation, require an explicit decision and check the SHA-256 journal chain. |
+
+The Python implementation includes a custom Isolation Forest. Draft narratives use deterministic templates. There is no generative model, regulatory retrieval, autonomous action or live bank connection in V1.0. Roles are simulated. Local hashes cannot authenticate a reviewer or guarantee protection from a privileged user. Never enter real customer, employer or confidential information.
+
+## Reproduce the checks
+
+Run these after building the local workbench. Node.js 24 is used only for JavaScript tests. The website builder requires a fresh destination.
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 scripts/coverage_check.py
-python3 scripts/error_analysis.py runs/demo > predictions.csv
+python3 scripts/error_analysis.py runs/demo > runs/predictions.csv
 node tests/review.test.js runs/demo
+python3 scripts/build_demo.py site/release
+node tests/demo.test.js site/release
 ```
 
-Node is optional and only used for the JavaScript tests. The validation environment used Node 24.22.3. The coverage helper uses CPython's internal trace line enumeration and may vary by version. It covers Python source lines only.
+The Python tests exercise data quality, model fitting, leakage checks, evidence validation and decision controls. JavaScript tests use Web Crypto and simulated document and storage objects. Browser rendering, downloads and a live Pages deployment require separate checks.
 
-## What the experiment showed
+## Project record
 
-The generator produced 9,714 payments and 1,432 direct ownership links. The 600 development customers yielded 167 alerts. The forest trained on development features alone. Its threshold maximized F1 on 200 validation customers. On 200 held-out customers, the forest detected 20 of 27 designated scenarios and produced 27 false positives. The fixed volume rule detected 17 with 12 false positives. The rule had higher F1. The combined queue caught 21 and produced 39 false positives. The generator labels describe scenarios, never criminality.
+- [Architecture](docs/ARCHITECTURE.md) · [Data card](docs/DATA_CARD.md) · [Model card](docs/MODEL_CARD.md) · [Threat model](docs/SECURITY.md)
+- [Release record](DELIVERY.md) · [Change log](CHANGELOG.md) · [Import history](docs/IMPORT.md) · [Roadmap](docs/ROADMAP.md)
+- [Learning exercises](docs/LEARNING_LOG.md) · [Curriculum alignment](docs/CURRICULUM_ALIGNMENT.md) · [Contribution and AI assistance disclosure](docs/CONTRIBUTION_LOG.md)
 
-The release checks passed 28 Python tests on each of two interpreters and four JavaScript tests using real Web Crypto and mocked document/storage interfaces. A separate cross-runtime journal import succeeded in a test copy. Browser layout, file downloads and persistence in a real browser remain unverified. No person has completed a benchmark investigation.
+The project owner defined the problem, constraints and acceptance criteria. Codex generated the implementation, tests and documentation. Independent human validation is pending. This project has no university or financial institution endorsement.
 
-## Architecture and safeguards
+## Copyright and evaluation
 
-A Python modular monolith ingests CSV and JSON into SQLite, trains an inspectable Isolation Forest, regenerates findings from source rows for comparison, then exports a self-contained workbench. Review events chain to the original draft with SHA-256. This local role simulation provides no authenticated identity, independent custody or production authorization. Never load employer records, real personal information or confidential policies.
+**Copyright © 2026 jphsu168-eng. All rights reserved.** This public repository carries a [proprietary notice with limited evaluation permission](LICENSE). Academic and professional reviewers may inspect and run an unmodified copy under those terms. Commercial use, redistribution and independent hosting require permission except where applicable law or GitHub terms provide otherwise.
 
-- [Architecture and data flow](docs/ARCHITECTURE.md)
-- [Data card and dictionary](docs/DATA_CARD.md)
-- [Model and risk methodology](docs/MODEL_CARD.md)
-- [Controls and threat model](docs/SECURITY.md)
-- [Experiment and error analysis](research/EXPERIMENT_REPORT.md)
-- [Learning exercises](docs/LEARNING_LOG.md)
-- [Contributions and AI disclosure](docs/CONTRIBUTION_LOG.md)
-- [Curriculum alignment](docs/CURRICULUM_ALIGNMENT.md)
-- [Delivery and limitations](DELIVERY.md)
-
-The project owner supplied the banking problem, scope, constraints and acceptance criteria. Codex generated this implementation, tests and documentation. Human code authorship, review, validation and time savings have not been established. This independent prototype carries no institutional endorsement, certification or production approval.
+[github.com/jphsu168-eng/FinGuard-AI](https://github.com/jphsu168-eng/FinGuard-AI) is the sole official development repository. The main branch holds source and documentation. The gh-pages branch contains generated web assets only.

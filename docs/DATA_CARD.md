@@ -1,6 +1,6 @@
 # Data card and dictionary
 
-**Source** · Original, seeded synthetic generator in data.py. The project owner controls the local snapshot. No third-party dataset, real customer, employer policy or banking connection was used. Fictional names can coincide with real names. No public redistribution license has been granted in this delivery.
+**Source** · Original, seeded synthetic generator in data.py. The project owner controls the local snapshot. No third-party dataset, real customer, employer policy or banking connection was used. Fictional names can coincide with real names. The proprietary notice permits limited evaluation. It grants no general redistribution rights.
 
 **Reference run** · Seed 73, January through April 2026. The normalized dataset version is the SHA-256 value in runs/demo/evaluation.json. The full input feeds are in runs/demo/sources. Record keys are prefixed and unique across sources.
 

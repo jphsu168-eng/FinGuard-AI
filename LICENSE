@@ -1,3 +1,33 @@
-FinGuard AI — license status
+FinGuard AI
+Proprietary notice and limited evaluation permission
 
-Private development snapshot. No public release or external distribution has been authorized. The project owner retains applicable rights. An open-source distribution license has not yet been selected by the owner. No third-party model weights, commercial data or third-party runtime packages are bundled.
+Copyright (c) 2026 jphsu168-eng. All rights reserved.
+
+This notice applies to the project owner's protectable contributions to
+FinGuard AI, including the source code, documentation, design, and selection
+and arrangement of project materials. Third-party rights remain with their
+respective owners.
+
+The owner grants individuals and academic or professional reviewers a
+limited, nonexclusive, nontransferable, royalty-free permission to view,
+download, and run an unmodified copy solely for personal study, admissions
+review, recruitment review, or noncommercial evaluation. Retain this notice
+in any permitted copy. The hosted demonstration may be used for the same
+purposes with synthetic information only.
+
+Except as permitted above, by applicable law, or by the platform terms
+governing GitHub's built-in functionality, prior written permission is
+required to copy, modify, redistribute, sublicense, host, sell, integrate,
+or use the project for commercial or production purposes. This notice
+preserves the rights to view and fork public repositories on GitHub
+under the GitHub Terms of Service. Public visibility grants no general
+open-source license.
+
+The project is supplied as is, without warranties of any kind, to the
+extent permitted by law. It is an independent research prototype. It must
+not be used for real customer decisions, regulatory filings, or live
+financial crime investigations.
+
+Permission requests should be directed to the owner of the official
+repository at https://github.com/jphsu168-eng/FinGuard-AI. Never include
+private records or credentials in public communications.

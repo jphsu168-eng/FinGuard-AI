@@ -17,7 +17,8 @@ const ref=id=>button(esc(id),"source",id,"link code");
 let index=0, section="Cases", tab="Overview",month="",timer,epoch=0;
 const item=()=>cases[index];
 const key=i=>"FinGuard-v1:"+packets[i].sha;
-function journal(i=index){return JSON.parse(localStorage.getItem(key(i))||"[]")}
+function storage(){return config.demo ? sessionStorage : localStorage}
+function journal(i=index){return JSON.parse(storage().getItem(key(i))||"[]")}
 function state(i){
   try{const e=journal(i);return !e.length?"Pending":e[e.length-1].row[4]==="Request evidence"?"Requested":"Recorded"}
   catch{return "Blocked"}
@@ -81,5 +82,5 @@ function audit(c,events){
   <section class="card"><div class="row"><h3>Snapshot integrity</h3><span id="integrity">Checking…</span></div>
   ${line("Created in UTC",meta.created)}${line("Initial event",c.origin.action)}${line("Event ID",c.origin.event)}${line("Source records",Object.keys(c.evidence).length)}${line("Model",c.model)}
   <p>Dataset SHA-256</p><small class="code">${meta.version}</small><p>Forest SHA-256</p><small class="code">${meta.artifact}</small><p>Original report SHA-256</p><small class="code">${packets[index].sha}</small></section>
-  <section class="card"><div class="row"><h3>Review journal</h3>${events.length?button("Export journal","journal"):""}</div>${reviewLog(events)}<p>Decisions stay in this browser profile. Export the journal before moving files or clearing storage. Local roles are simulated. Hashes can detect changes but cannot prove identity or prevent deletion.</p></section>`;
+  <section class="card"><div class="row"><h3>Review journal</h3>${events.length?button("Export journal","journal"):""}</div>${reviewLog(events)}<p>${config.demo?"Demo decisions stay in this tab for the session.":"Decisions stay in this browser profile."} Export the journal before moving files or clearing storage. Local roles are simulated. Hashes can detect changes but cannot prove identity or prevent deletion.</p></section>`;
 }

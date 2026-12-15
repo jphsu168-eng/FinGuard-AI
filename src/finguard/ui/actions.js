@@ -17,18 +17,29 @@ function showReview(){
   <label>Rationale or correction<textarea id="rationale" required minlength="12" maxlength="1000" rows="3" placeholder="Explain your assessment using synthetic evidence only."></textarea></label>
   <label><input type="checkbox" id="confirm" required> I reviewed the evidence and take responsibility for this action.</label>
   <p id="error" role="alert" style="color:#ac382c"></p><button type="submit" id="commit" class="primary">Record review</button></form>`);
+  if(config.demo){
+    $("alias").value="Demo Reviewer";
+    $("alias").readOnly=true;
+    const choices=document.createElement("select");
+    choices.id="demoReason";
+    choices.required=true;
+    for(const reason of ["","Confirm payment purpose against the source records.","Review the KYC file before relying on the recorded profile.","Reassess priority because the monitoring indicators overlap.","Obtain additional evidence before disposition."]){
+      choices.add(new Option(reason || "Choose a synthetic rationale",reason));
+    }
+    $("rationale").replaceWith(choices);
+  }
   $("review").onsubmit=async e=>{
     e.preventDefault();
     const i=index,b=$("commit"),err=$("error");
     b.disabled=true;
     try{
       const prev=journal(i);
-      const event=await authorize(packets[i],prev,config,$("role").value,$("action").value,$("alias").value,$("rationale").value.replace(/\s+/g," "),$("confirm").checked);
+      const event=await authorize(packets[i],prev,config,$("role").value,$("action").value,config.demo?"Demo Reviewer":$("alias").value,$(config.demo?"demoReason":"rationale").value.replace(/\s+/g," "),$("confirm").checked);
       check(i===index && $("role").value===config.role && $("dialog").open && $("commit")===b,"Review context changed.");
       check(JSON.stringify(journal(i))===JSON.stringify(prev),"Case changed. Reopen the review.");
-      localStorage.setItem(key(i),JSON.stringify([...prev,event]));
+      storage().setItem(key(i),JSON.stringify([...prev,event]));
       $("dialog").close();section="Audit";render();
-      notice("Review recorded locally. Export the journal for a durable copy.");
+      notice(config.demo?"Demo review recorded in this tab.":"Review recorded locally. Export the journal for a durable copy.");
     }catch(ex){err.textContent=ex.message;b.disabled=false}
   };
 }
@@ -112,5 +123,11 @@ $("search").oninput=list;
 $("priority").onchange=$("state").onchange=list;
 document.addEventListener("change",e=>{if(e.target.id==="month"){month=e.target.value;render()}});
 window.addEventListener("storage",()=>{if($("dialog").open)$("dialog").close();render()});
+if(config.demo){
+  document.querySelector(".project").textContent="8 sample alerts · Tab-only reviews";
+  document.querySelector(".badge").textContent="Synthetic demo";
+  $("search").placeholder="Synthetic IDs only";
+  $("search").autocomplete="off";
+}
 $("lens").innerHTML=icon("search");
 render();
