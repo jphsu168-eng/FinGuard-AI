@@ -17,7 +17,7 @@ require(digest(artifact)==run["artifact"],"Forest digest mismatch")
 model=IsolationForest()
 model.trees,model.width,model.size=artifact["trees"],len(artifact["features"]),artifact["size"]
 db=sqlite3.connect((folder/"bank.sqlite").resolve().as_uri()+"?mode=ro",uri=True)
-out=csv.writer(sys.stdout)
+out=csv.writer(sys.stdout,lineterminator="\n")
 out.writerow(["customer","label","reported_reason","ratio","z","isolation","rule_result","stat_result","forest_result"])
 for i in run["groups"]["test"]:
     data=profile(db,i)
