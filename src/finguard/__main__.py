@@ -3,7 +3,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from . import VERSION
+from . import VERSION, remediation
 from .console import review, inspect_case
 from .aml import analyze, experiment, FEATURES, MODEL
 from .audit import import_journal, ACTIONS, ROLE
@@ -54,6 +54,7 @@ def build(folder: Path, n=1000, seed=73):
 def main():
     parser = argparse.ArgumentParser(description="FinGuard AI synthetic banking research")
     commands = parser.add_subparsers(dest="command",required=True)
+    remediation.register(commands)
     b = commands.add_parser("build")
     b.add_argument("folder",type=Path)
     b.add_argument("--customers",type=int,default=1000)
@@ -76,7 +77,12 @@ def main():
             require(args.journal.stat().st_size<=10000000,"Journal too large")
         db = sqlite3.connect((args.folder/"bank.sqlite").resolve().as_uri()+"?mode=rw",uri=True)
         try:
-            if args.command=="import-review":
+            if args.command in ("kyc", "kyc-event"):
+                try:
+                    remediation.run(db, args)
+                except (ValueError, KeyError, OSError, sqlite3.Error) as error:
+                    parser.error(str(error))
+            elif args.command=="import-review":
                 print(*import_journal(db,json.loads(args.journal.read_text())))
             elif args.command=="queue":
                 for row, in db.execute("SELECT report FROM alerts ORDER BY id"):
