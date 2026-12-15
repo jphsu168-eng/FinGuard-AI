@@ -98,6 +98,12 @@ The Python tests exercise data quality, model fitting, leakage checks, evidence 
 
 ## Project record
 
+[Task board](TASK_BOARD.md) · [Known issues and regression criteria](KNOWN_ISSUES.md) · [Coordination rules](AGENTS.md)
+
+The V1.0 review found six reproducible issues in status display, evidence checks and input handling. The proposed V1.0.1 patch has not shipped. Check the linked records before evaluating the prototype.
+
+[Project charter](PROJECT_CHARTER.md) · [Current status](PROJECT_STATUS.md) · [Contributing](CONTRIBUTING.md) · [Decisions](DECISIONS.md)
+
 - [Architecture](docs/ARCHITECTURE.md) · [Data card](docs/DATA_CARD.md) · [Model card](docs/MODEL_CARD.md) · [Threat model](docs/SECURITY.md)
 - [Release record](DELIVERY.md) · [Change log](CHANGELOG.md) · [Import history](docs/IMPORT.md) · [Roadmap](docs/ROADMAP.md)
 - [Learning exercises](docs/LEARNING_LOG.md) · [Curriculum alignment](docs/CURRICULUM_ALIGNMENT.md) · [Contribution and AI assistance disclosure](docs/CONTRIBUTION_LOG.md)
