@@ -98,6 +98,8 @@ The Python tests exercise data quality, model fitting, leakage checks, evidence 
 
 ## Project record
 
+[Project charter](PROJECT_CHARTER.md) · [Current status](PROJECT_STATUS.md) · [Contributing](CONTRIBUTING.md) · [Decisions](DECISIONS.md)
+
 - [Architecture](docs/ARCHITECTURE.md) · [Data card](docs/DATA_CARD.md) · [Model card](docs/MODEL_CARD.md) · [Threat model](docs/SECURITY.md)
 - [Release record](DELIVERY.md) · [Change log](CHANGELOG.md) · [Import history](docs/IMPORT.md) · [Roadmap](docs/ROADMAP.md)
 - [Learning exercises](docs/LEARNING_LOG.md) · [Curriculum alignment](docs/CURRICULUM_ALIGNMENT.md) · [Contribution and AI assistance disclosure](docs/CONTRIBUTION_LOG.md)
