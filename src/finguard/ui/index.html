@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>FinGuard AI · Investigation workspace</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M16 1 30 6V16Q29 25 16 33Q3 25 2 16V6Z" fill="#56dfbf"/><path d="M7 10 24 6v5L12 14v3l9-2v5l-9 2v4l-5-5Z" fill="#11263e"/></svg>FinGuard <span>AI</span></div>
+<div class="project">Financial crime investigations</div><div class="spacer"></div>
+<span class="badge">Synthetic data</span><span class="prototype">Research prototype</span>
+<label class="role"><span>Simulated role</span><select id="role" aria-label="Simulated role"><option>Financial Crime Investigator</option><option>Compliance Reviewer</option><option>Internal Auditor</option></select></label>
+</header>
+<div class="shell">
+<nav id="rail" aria-label="Workspace navigation"></nav>
+<aside id="queue">
+<div class="queueHeader"><div class="row"><h2>Alert queue</h2><span id="count"></span></div>
+<label class="search"><span id="lens"></span><input id="search" placeholder="Search name or ID" aria-label="Search name or ID"></label>
+<div class="filters"><select id="priority" aria-label="Filter priority"><option value="">All priorities</option><option>High</option><option>Elevated</option><option>Standard</option></select><select id="state" aria-label="Filter status"><option value="">All statuses</option><option>Pending</option><option>Requested</option><option>Recorded</option><option>Blocked</option></select></div></div>
+<div id="list"></div></aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<dialog id="dialog"></dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>Open this file in a local browser with JavaScript enabled.</noscript>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
